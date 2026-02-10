@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mariage – Ihabeddine Khamouma & Ines El Moncer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(circle at top left, #f3d38b55, transparent 40%),
+    radial-gradient(circle at bottom right, #f3d38b55, transparent 40%),
+    linear-gradient(to bottom, #faf5f0, #ffffff);
+  text-align: center;
+}
+
+/* Floating gold ornaments */
+body::before, body::after{
+  content:"";
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, #d4af37, transparent 70%);
+  opacity:0.15;
+  z-index:-1;
+}
+body::before{
+  top:-80px;
+  left:-80px;
+}
+body::after{
+  bottom:-80px;
+  right:-80px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.names {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.countdown {
+  font-size: 22px;
+  margin: 20px 0;
+  color:#b28b2f;
+  font-weight:600;
+}
+
+iframe {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+}
+
+.map { height: 300px; margin-top: 25px; }
+.form { height: 650px; margin-top: 25px; }
+
+.footer {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#25D366;
+  color:white;
+  padding:14px 18px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+.whatsapp-btn:hover{opacity:.85;}
+
+.invitation-image{
+  width:100%;
+  max-width:600px;
+  margin:25px auto;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  cursor: zoom-in;
+}
+
+.invitation-image:hover{
+  transform: scale(1.08);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+</style>
+</head>
+
+<body>
+
+<a class="whatsapp-btn"
+   href="https://wa.me/+330758454098?text=Bonjour,%20je%20confirme%20ma%20présence%20au%20mariage%20❤️"
+   target="_blank">
+📱 Confirmer via WhatsApp
+</a>
+
+<div class="container">
+  <div class="card">
+
+<select onchange="changeLang(this.value)">
+  <option value="fr">🇫🇷 Français</option>
+  <option value="en">🇬🇧 English</option>
+  <option value="ar">🇸🇦 العربية</option>
+</select>
+
+<h1 id="title">Faire-part de mariage</h1>
+<div class="names" id="names">Ihabeddine Khamouma & Ines El Moncer</div>
+<a href="invitation.png" target="_blank">
+  <img src="invitation.png" class="invitation-image" alt="Wedding Invitation">
+</a>
+<p id="invite">ont le plaisir de vous inviter à célébrer leur union</p>
+
+<p id="date1">🗓 Samedi 1 août 2026 – Henné et dîner</p>
+<p id="date2">🗓 Dimanche 2 août 2026 – Mariage</p>
+<p id="time">🕘 21h</p>
+<p id="place">📍 Aïn Errahma – Bouficha – Sousse</p>
+
+<div class="countdown" id="countdown"></div>
+
+<p class="verse" id="verse"></p>
+<p id="message"></p>
+
+<iframe class="map"
+src="https://www.google.com/maps?q=36.232861,10.419389&output=embed"></iframe>
+
+<h2 id="rsvp">Confirmation de présence</h2>
+
+<iframe class="form"
+src="https://docs.google.com/forms/d/e/1FAIpQLSdJfHvkqadvGGEbMYvJi3LQ_7LFGlyZmQXEB9WXs9pcxCQXOA/viewform?embedded=true"></iframe>
+
+</div>
+<div class="footer">Avec amour ❤️</div>
+</div>
+
+<script>
+// ================= TRANSLATIONS ==================
+const translations = {
+fr:{
+title:"Faire-part de mariage",
+names:"Ihabeddine Khamouma & Ines El Moncer",
+invite:"ont le plaisir de vous inviter à célébrer leur union",
+date1:"🗓 Samedi 1 août 2026 – Henné et dîner",
+date2:"🗓 Dimanche 2 août 2026 – Mariage",
+time:"🕘 21h",
+place:"📍 Aïn Errahma – Bouficha – Sousse",
+rsvp:"Confirmation de présence",
+verse:"« Et parmi Ses signes, Il a créé pour vous des épouses afin que vous trouviez auprès d’elles la tranquillité, et Il a mis entre vous de l’amour et de la miséricorde. » (Sourate Ar-Rum, 21)",
+message:"Nous serions honorés de partager avec vous ce moment unique."
+},
+en:{
+title:"Wedding Invitation",
+names:"Ihabeddine Khamouma & Ines El Moncer",
+invite:"request the pleasure of your presence to celebrate their union",
+date1:"🗓 Saturday, August 1st 2026 – Henna & Dinner",
+date2:"🗓 Sunday, August 2nd 2026 – Wedding",
+time:"🕘 9:00 PM",
+place:"📍 Aïn Errahma – Bouficha – Sousse",
+rsvp:"RSVP",
+verse:"“And among His signs is that He created for you spouses so that you may find tranquility in them, and He placed between you affection and mercy.” (Quran 30:21)",
+message:"We would be honored to share this special moment with you."
+},
+ar:{
+title:"دعوة زفاف",
+names:"إيهاب الدين خمومة و إيناس المنصر",
+invite:"يشرفنا دعوتكم لحضور الزفاف",
+date1:"🗓 السبت 1 أوت 2026 – سهرة الحنة والعشاء",
+date2:"🗓 الأحد 2 أوت 2026 – الزفاف",
+time:"🕘 21:00",
+place:"📍 عين الرحمة – بوفيشة – سوسة",
+rsvp:"تأكيد الحضور",
+verse:"﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾ (الروم 21)",
+message:"حضوركم يشرفنا ويزيد فرحتنا فرحًا ❤️"
+}
+};
+
+function changeLang(lang){
+for (let k in translations[lang]) {
+  const el = document.getElementById(k);
+  if (el) {
+    el.innerText = translations[lang][k];
+  }
+}
+document.documentElement.lang=lang;
+}
+
+// ================= COUNTDOWN ==================
+const weddingDate = new Date("August 2, 2026 21:00:00").getTime();
+
+setInterval(()=>{
+const now=new Date().getTime();
+const d=weddingDate-now;
+
+if(d<0){
+document.getElementById("countdown").innerText="🎉 Aujourd'hui c'est le grand jour !";
+return;
+}
+
+const days=Math.floor(d/(1000*60*60*24));
+const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+const mins=Math.floor((d%(1000*60*60))/(1000*60));
+const secs=Math.floor((d%(1000*60))/1000);
+
+document.getElementById("countdown").innerText=
+`⏳ ${days} jours ${hours}h ${mins}m ${secs}s`;
+},1000);
+
+// Default language
+changeLang("fr");
+</script>
+
+</body>
+</html>
