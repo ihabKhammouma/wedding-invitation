@@ -2,246 +2,859 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Mariage – Ihabeddine Khamouma & Ines El Moncer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariage – Ihabeddine &amp; Ines</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:       #C9A168;
+  --gold-light: #E8D5B0;
+  --rose:       #9B4F6B;
+  --cream:      #FDFAF6;
+  --dark:       #1A0F0C;
+  --text:       #3A2A22;
+  --muted:      #8A7A70;
+}
+
+html { scroll-behavior: smooth; }
+
 body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background:
-    radial-gradient(circle at top left, #f3d38b55, transparent 40%),
-    radial-gradient(circle at bottom right, #f3d38b55, transparent 40%),
-    linear-gradient(to bottom, #faf5f0, #ffffff);
-  text-align: center;
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
 }
 
-/* Floating gold ornaments */
-body::before, body::after{
-  content:"";
+/* ===== LANGUAGE BAR ===== */
+.lang-bar {
   position: fixed;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, #d4af37, transparent 70%);
-  opacity:0.15;
-  z-index:-1;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
 }
-body::before{
-  top:-80px;
-  left:-80px;
+.lang-btn {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201,161,104,0.5);
+  border-radius: 50px;
+  padding: 6px 15px;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
 }
-body::after{
-  bottom:-80px;
-  right:-80px;
-}
-
-.container {
-  max-width: 750px;
-  margin: auto;
-  padding: 40px 20px;
-}
-
-.card {
-  background: white;
-  border-radius: 22px;
-  padding: 35px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
-}
-
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  margin-bottom: 10px;
+.lang-btn:hover, .lang-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
 }
 
-.names {
-  font-size: 22px;
-  margin-bottom: 15px;
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(150deg, #1A0F0C 0%, #3D1626 45%, #1E1018 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px 80px;
 }
 
-select {
+/* Bokeh glow circles */
+.bokeh { position: absolute; inset: 0; pointer-events: none; }
+.bokeh span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,161,104,0.25), transparent 70%);
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0%   { transform: translateY(110vh) scale(0.2); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+}
+
+/* Falling petals */
+.petal {
+  position: absolute;
+  width: 7px;
+  height: 13px;
+  background: rgba(155,79,107,0.4);
+  border-radius: 50% 10% 50% 10%;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(110vh) rotate(800deg); opacity: 0; }
+}
+
+/* Thin decorative ring behind names */
+.hero-ring {
+  position: absolute;
+  width: clamp(280px, 55vw, 520px);
+  height: clamp(280px, 55vw, 520px);
+  border-radius: 50%;
+  border: 1px solid rgba(201,161,104,0.12);
+  box-shadow: 0 0 0 20px rgba(201,161,104,0.04), 0 0 0 40px rgba(201,161,104,0.02);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; text-align: center; }
+
+.hero-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 28px;
+  animation: fade-up 1s ease 0.2s both;
+}
+
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 9vw, 80px);
+  font-weight: 300;
+  color: #FFFFFF;
+  line-height: 1.05;
+  animation: fade-up 1s ease 0.4s both;
+}
+.hero-names .amp {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.65em;
+  margin: 12px 0;
+  letter-spacing: 2px;
+}
+
+.hero-divider {
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 28px auto;
+  animation: fade-up 1s ease 0.6s both;
+}
+
+.hero-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(15px, 2.5vw, 20px);
+  font-style: italic;
+  color: var(--gold-light);
+  opacity: 0.85;
+  animation: fade-up 1s ease 0.8s both;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fade-up 1s ease 1.2s both;
+}
+.hero-scroll span {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+.scroll-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(201,161,104,0.6), transparent);
+  animation: pulse-line 2.2s ease infinite;
+}
+@keyframes pulse-line {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50%       { transform: scaleY(0.4); opacity: 0.2; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTIONS ===== */
+section { padding: 90px 20px; }
+.section-inner { max-width: 680px; margin: 0 auto; }
+
+.section-tag {
+  display: block;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+.gold-rule {
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 34px;
+}
+
+/* ===== INVITATION IMAGE ===== */
+.image-section { background: #F5EFE8; text-align: center; }
+.invitation-image {
+  display: block;
+  margin: 0 auto;
   width: 100%;
-  padding: 10px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-.countdown {
-  font-size: 22px;
-  margin: 20px 0;
-  color:#b28b2f;
-  font-weight:600;
-}
-
-iframe {
-  width: 100%;
-  border: none;
-  border-radius: 16px;
-}
-
-.map { height: 300px; margin-top: 25px; }
-.form { height: 650px; margin-top: 25px; }
-
-.footer {
-  margin-top: 30px;
-  font-size: 14px;
-  color: #888;
-}
-
-/* WhatsApp Button */
-.whatsapp-btn{
-  position:fixed;
-  bottom:25px;
-  right:25px;
-  background:#25D366;
-  color:white;
-  padding:14px 18px;
-  border-radius:50px;
-  text-decoration:none;
-  font-weight:600;
-  box-shadow:0 8px 20px rgba(0,0,0,.3);
-}
-.whatsapp-btn:hover{opacity:.85;}
-
-.invitation-image{
-  width:100%;
-  max-width:600px;
-  margin:25px auto;
-  border-radius:18px;
-  box-shadow:0 10px 25px rgba(0,0,0,.25);
-  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  max-width: 480px;
+  border-radius: 3px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.18), 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.7s cubic-bezier(0.23,1,0.32,1), box-shadow 0.7s ease;
   cursor: zoom-in;
 }
+.invitation-image:hover {
+  transform: scale(1.04);
+  box-shadow: 0 36px 90px rgba(0,0,0,0.24);
+}
 
-.invitation-image:hover{
-  transform: scale(1.08);
-  box-shadow:0 18px 40px rgba(0,0,0,.35);
+/* ===== INVITE TEXT ===== */
+.invite-section { background: var(--cream); text-align: center; }
+.invite-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 400;
+  margin-bottom: 22px;
+  line-height: 1.4;
+}
+.invite-body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* ===== EVENT CARDS ===== */
+.details-section { background: var(--cream); }
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+@media (max-width: 560px) { .events-grid { grid-template-columns: 1fr; } }
+
+.event-card {
+  background: white;
+  border: 1px solid rgba(201,161,104,0.25);
+  border-radius: 6px;
+  padding: 32px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.event-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+.event-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold-light), var(--gold), var(--gold-light));
+}
+.event-icon { font-size: 30px; margin-bottom: 14px; display: block; }
+.event-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.event-detail {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.event-detail strong {
+  display: block;
+  color: var(--gold);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.place-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 24px;
+  background: white;
+  border: 1px solid rgba(201,161,104,0.2);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+/* ===== VERSE SECTION ===== */
+.verse-section {
+  background: linear-gradient(140deg, #1A0F0C 0%, #3D1626 100%);
+  text-align: center;
+}
+.verse-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 3vw, 23px);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.9;
+  max-width: 580px;
+  margin: 0 auto 18px;
+}
+[lang="ar"] .verse-quote {
+  font-family: 'Amiri', serif;
+  font-style: normal;
+  font-size: clamp(18px, 3.5vw, 26px);
+}
+.verse-source {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+}
+.verse-rule {
+  width: 36px;
+  height: 1px;
+  background: rgba(201,161,104,0.5);
+  margin: 28px auto;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown-section { background: var(--cream); text-align: center; }
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 20px);
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.count-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.count-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 7vw, 62px);
+  font-weight: 300;
+  color: var(--dark);
+  width: clamp(72px, 14vw, 108px);
+  height: clamp(72px, 14vw, 108px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(201,161,104,0.35);
+  border-radius: 5px;
+  background: white;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  transition: color 0.3s, border-color 0.3s;
+}
+.count-num.tick { color: var(--gold); border-color: var(--gold); }
+.count-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.countdown-done {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-style: italic;
+  color: var(--gold);
+  display: none;
+}
+
+/* ===== MAP ===== */
+.map-section { background: #F5EFE8; text-align: center; }
+.map-frame {
+  width: 100%;
+  height: 340px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+  margin-top: 16px;
+  display: block;
+}
+
+/* ===== RSVP ===== */
+.rsvp-section { background: var(--cream); text-align: center; }
+.rsvp-frame {
+  width: 100%;
+  height: 680px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+  margin-top: 16px;
+  display: block;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 44px 20px;
+  font-size: 13px;
+  font-weight: 200;
+  letter-spacing: 1px;
+}
+footer .gold { color: var(--gold); }
+
+/* ===== WHATSAPP ===== */
+.wa-btn {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  background: #25D366;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 26px rgba(37,211,102,0.42);
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.wa-btn:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(37,211,102,0.52); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ===== ARABIC SUPPORT ===== */
+[lang="ar"] .hero-names,
+[lang="ar"] .section-title,
+[lang="ar"] .invite-names {
+  font-family: 'Amiri', 'Cormorant Garamond', serif;
 }
 </style>
 </head>
-
 <body>
 
-<a class="whatsapp-btn"
+<!-- Language Selector -->
+<nav class="lang-bar">
+  <button class="lang-btn active" onclick="changeLang('fr')">🇫🇷 FR</button>
+  <button class="lang-btn" onclick="changeLang('en')">🇬🇧 EN</button>
+  <button class="lang-btn" onclick="changeLang('ar')">🇸🇦 AR</button>
+</nav>
+
+<!-- WhatsApp -->
+<a class="wa-btn"
    href="https://wa.me/+330758454098?text=Bonjour,%20je%20confirme%20ma%20présence%20au%20mariage%20❤️"
    target="_blank">
-📱 Confirmer via WhatsApp
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span id="wa-label">Confirmer</span>
 </a>
 
-<div class="container">
-  <div class="card">
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero-section">
+  <div class="bokeh" id="bokeh"></div>
+  <div class="hero-ring"></div>
 
-<select onchange="changeLang(this.value)">
-  <option value="fr">🇫🇷 Français</option>
-  <option value="en">🇬🇧 English</option>
-  <option value="ar">🇸🇦 العربية</option>
-</select>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="hero-eyebrow">Vous êtes invités à célébrer</p>
 
-<h1 id="title">Faire-part de mariage</h1>
-<div class="names" id="names">Ihabeddine Khamouma & Ines El Moncer</div>
-<a href="invitation.png" target="_blank">
-  <img src="invitation2.png" class="invitation-image" alt="Wedding Invitation">
-</a>
-<p id="invite">ont le plaisir de vous inviter à célébrer leur union</p>
+    <h1 class="hero-names" id="hero-names">
+      Ihabeddine
+      <span class="amp">&amp;</span>
+      Ines
+    </h1>
 
-<p id="date1">🗓 Samedi 1 août 2026 – Henné et dîner</p>
-<p id="date2">🗓 Dimanche 2 août 2026 – Mariage</p>
-<p id="time">🕘 21h</p>
-<p id="place">📍 Aïn Errahma – Bouficha – Sousse</p>
+    <div class="hero-divider"></div>
 
-<div class="countdown" id="countdown"></div>
+    <p class="hero-date" id="hero-date">1 — 2 Août 2026 &nbsp;·&nbsp; Bouficha, Sousse</p>
+  </div>
 
-<p class="verse" id="verse"></p>
-<p id="message"></p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span id="scroll-label">Défiler</span>
+  </div>
+</section>
 
-<iframe class="map"
-src="https://www.google.com/maps?q=36.232861,10.419389&output=embed"></iframe>
+<!-- ===== INVITATION IMAGE ===== -->
+<section class="image-section">
+  <div class="section-inner reveal">
+    <a href="invitation.png" target="_blank" aria-label="Voir le faire-part">
+      <img src="invitation.png" class="invitation-image" alt="Faire-part de mariage">
+    </a>
+  </div>
+</section>
 
-<h2 id="rsvp">Confirmation de présence</h2>
+<!-- ===== INVITE TEXT ===== -->
+<section class="invite-section">
+  <div class="section-inner reveal">
+    <span class="section-tag" id="tag-invite">Avec joie</span>
+    <h2 class="invite-names" id="invite-names">Ihabeddine Khamouma<br>&amp; Ines El Moncer</h2>
+    <div class="gold-rule"></div>
+    <p class="invite-body" id="invite-body">ont le plaisir de vous inviter à célébrer leur union</p>
+  </div>
+</section>
 
-<iframe class="form"
-src="https://docs.google.com/forms/d/e/1FAIpQLSdJfHvkqadvGGEbMYvJi3LQ_7LFGlyZmQXEB9WXs9pcxCQXOA/viewform?embedded=true"></iframe>
+<!-- ===== EVENT DETAILS ===== -->
+<section class="details-section">
+  <div class="section-inner reveal">
+    <span class="section-tag" id="tag-events">Programme</span>
+    <h2 class="section-title" id="events-title">Les Événements</h2>
+    <div class="gold-rule"></div>
 
-</div>
-<div class="footer">Avec amour ❤️</div>
-</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <span class="event-icon">🌿</span>
+        <div class="event-name" id="ev1-name">Henné &amp; Dîner</div>
+        <div class="event-detail">
+          <strong id="ev1-date">Samedi 1 Août 2026</strong>
+          <span id="ev1-time">à partir de 21h</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">💍</span>
+        <div class="event-name" id="ev2-name">Mariage</div>
+        <div class="event-detail">
+          <strong id="ev2-date">Dimanche 2 Août 2026</strong>
+          <span id="ev2-time">à partir de 21h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-bar">
+      <span>📍</span>
+      <span id="place-text">Aïn Errahma – Bouficha – Sousse</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QURANIC VERSE ===== -->
+<section class="verse-section">
+  <div class="section-inner reveal">
+    <div class="verse-rule"></div>
+    <p class="verse-quote" id="verse-text">
+      « Et parmi Ses signes, Il a créé pour vous des épouses afin que vous trouviez auprès d'elles la tranquillité, et Il a mis entre vous de l'amour et de la miséricorde. »
+    </p>
+    <p class="verse-source" id="verse-ref">SOURATE AR-RUM · VERSET 21</p>
+    <div class="verse-rule"></div>
+    <p style="margin-top:22px;font-size:14px;font-weight:300;color:rgba(255,255,255,0.55);" id="invite-message">
+      Nous serions honorés de partager avec vous ce moment unique.
+    </p>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section class="countdown-section">
+  <div class="section-inner reveal">
+    <span class="section-tag" id="tag-countdown">Compte à rebours</span>
+    <h2 class="section-title" id="countdown-title">Le Grand Jour Approche</h2>
+    <div class="gold-rule"></div>
+
+    <div class="countdown-grid" id="countdown-grid">
+      <div class="count-block">
+        <div class="count-num" id="cd-days">––</div>
+        <span class="count-label" id="cd-days-lbl">Jours</span>
+      </div>
+      <div class="count-block">
+        <div class="count-num" id="cd-hrs">––</div>
+        <span class="count-label" id="cd-hrs-lbl">Heures</span>
+      </div>
+      <div class="count-block">
+        <div class="count-num" id="cd-mins">––</div>
+        <span class="count-label" id="cd-mins-lbl">Minutes</span>
+      </div>
+      <div class="count-block">
+        <div class="count-num" id="cd-secs">––</div>
+        <span class="count-label" id="cd-secs-lbl">Secondes</span>
+      </div>
+    </div>
+    <p class="countdown-done" id="countdown-done">🎉 Aujourd'hui c'est le grand jour !</p>
+  </div>
+</section>
+
+<!-- ===== MAP ===== -->
+<section class="map-section">
+  <div class="section-inner reveal">
+    <span class="section-tag" id="tag-map">Localisation</span>
+    <h2 class="section-title" id="map-title">Nous trouver</h2>
+    <div class="gold-rule"></div>
+    <iframe class="map-frame"
+      src="https://www.google.com/maps?q=36.232861,10.419389&output=embed"
+      allowfullscreen loading="lazy"
+      title="Localisation du mariage"></iframe>
+  </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="rsvp-section">
+  <div class="section-inner reveal">
+    <span class="section-tag" id="tag-rsvp">Répondez-nous</span>
+    <h2 class="section-title" id="rsvp-title">Confirmation de présence</h2>
+    <div class="gold-rule"></div>
+    <iframe class="rsvp-frame"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSdJfHvkqadvGGEbMYvJi3LQ_7LFGlyZmQXEB9WXs9pcxCQXOA/viewform?embedded=true"
+      title="Formulaire de confirmation"></iframe>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p id="footer-text">Ihabeddine &amp; Ines &nbsp;·&nbsp; Avec tout notre <span class="gold">amour</span> ❤️ &nbsp;·&nbsp; Août 2026</p>
+</footer>
 
 <script>
-// ================= TRANSLATIONS ==================
-const translations = {
-fr:{
-title:"Faire-part de mariage",
-names:"Ihabeddine Khamouma & Ines El Moncer",
-invite:"ont le plaisir de vous inviter à célébrer leur union",
-date1:"🗓 Samedi 1 août 2026 – Henné et dîner",
-date2:"🗓 Dimanche 2 août 2026 – Mariage",
-time:"🕘 21h",
-place:"📍 Aïn Errahma – Bouficha – Sousse",
-rsvp:"Confirmation de présence",
-verse:"« Et parmi Ses signes, Il a créé pour vous des épouses afin que vous trouviez auprès d’elles la tranquillité, et Il a mis entre vous de l’amour et de la miséricorde. » (Sourate Ar-Rum, 21)",
-message:"Nous serions honorés de partager avec vous ce moment unique."
-},
-en:{
-title:"Wedding Invitation",
-names:"Ihabeddine Khamouma & Ines El Moncer",
-invite:"request the pleasure of your presence to celebrate their union",
-date1:"🗓 Saturday, August 1st 2026 – Henna & Dinner",
-date2:"🗓 Sunday, August 2nd 2026 – Wedding",
-time:"🕘 9:00 PM",
-place:"📍 Aïn Errahma – Bouficha – Sousse",
-rsvp:"RSVP",
-verse:"“And among His signs is that He created for you spouses so that you may find tranquility in them, and He placed between you affection and mercy.” (Quran 30:21)",
-message:"We would be honored to share this special moment with you."
-},
-ar:{
-title:"دعوة زفاف",
-names:"إيهاب الدين خمومة و إيناس المنصر",
-invite:"يشرفنا دعوتكم لحضور الزفاف",
-date1:"🗓 السبت 1 أوت 2026 – سهرة الحنة والعشاء",
-date2:"🗓 الأحد 2 أوت 2026 – الزفاف",
-time:"🕘 21:00",
-place:"📍 عين الرحمة – بوفيشة – سوسة",
-rsvp:"تأكيد الحضور",
-verse:"﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾ (الروم 21)",
-message:"حضوركم يشرفنا ويزيد فرحتنا فرحًا ❤️"
-}
+// ===== TRANSLATIONS =====
+const T = {
+  fr: {
+    "hero-eyebrow":    "Vous êtes invités à célébrer",
+    "hero-names":      "Ihabeddine<span class='amp'>&amp;</span>Ines",
+    "hero-date":       "1 — 2 Août 2026 &nbsp;·&nbsp; Bouficha, Sousse",
+    "scroll-label":    "Défiler",
+    "wa-label":        "Confirmer",
+    "tag-invite":      "Avec joie",
+    "invite-names":    "Ihabeddine Khamouma<br>&amp; Ines El Moncer",
+    "invite-body":     "ont le plaisir de vous inviter à célébrer leur union",
+    "tag-events":      "Programme",
+    "events-title":    "Les Événements",
+    "ev1-name":        "Henné &amp; Dîner",
+    "ev1-date":        "Samedi 1 Août 2026",
+    "ev1-time":        "à partir de 21h",
+    "ev2-name":        "Mariage",
+    "ev2-date":        "Dimanche 2 Août 2026",
+    "ev2-time":        "à partir de 21h",
+    "place-text":      "Aïn Errahma – Bouficha – Sousse",
+    "verse-text":      "« Et parmi Ses signes, Il a créé pour vous des épouses afin que vous trouviez auprès d'elles la tranquillité, et Il a mis entre vous de l'amour et de la miséricorde. »",
+    "verse-ref":       "SOURATE AR-RUM · VERSET 21",
+    "invite-message":  "Nous serions honorés de partager avec vous ce moment unique.",
+    "tag-countdown":   "Compte à rebours",
+    "countdown-title": "Le Grand Jour Approche",
+    "cd-days-lbl":     "Jours",
+    "cd-hrs-lbl":      "Heures",
+    "cd-mins-lbl":     "Minutes",
+    "cd-secs-lbl":     "Secondes",
+    "countdown-done":  "🎉 Aujourd'hui c'est le grand jour !",
+    "tag-map":         "Localisation",
+    "map-title":       "Nous trouver",
+    "tag-rsvp":        "Répondez-nous",
+    "rsvp-title":      "Confirmation de présence",
+    "footer-text":     "Ihabeddine &amp; Ines &nbsp;·&nbsp; Avec tout notre <span class='gold'>amour</span> ❤️ &nbsp;·&nbsp; Août 2026"
+  },
+  en: {
+    "hero-eyebrow":    "You are invited to celebrate",
+    "hero-names":      "Ihabeddine<span class='amp'>&amp;</span>Ines",
+    "hero-date":       "August 1 — 2, 2026 &nbsp;·&nbsp; Bouficha, Sousse",
+    "scroll-label":    "Scroll",
+    "wa-label":        "Confirm",
+    "tag-invite":      "With joy",
+    "invite-names":    "Ihabeddine Khamouma<br>&amp; Ines El Moncer",
+    "invite-body":     "request the pleasure of your presence to celebrate their union",
+    "tag-events":      "Programme",
+    "events-title":    "The Events",
+    "ev1-name":        "Henna &amp; Dinner",
+    "ev1-date":        "Saturday, August 1st 2026",
+    "ev1-time":        "from 9:00 PM",
+    "ev2-name":        "Wedding",
+    "ev2-date":        "Sunday, August 2nd 2026",
+    "ev2-time":        "from 9:00 PM",
+    "place-text":      "Aïn Errahma – Bouficha – Sousse",
+    "verse-text":      "\u201cAnd among His signs is that He created for you spouses so that you may find tranquility in them, and He placed between you affection and mercy.\u201d",
+    "verse-ref":       "QURAN · AR-RUM 30:21",
+    "invite-message":  "We would be honoured to share this special moment with you.",
+    "tag-countdown":   "Countdown",
+    "countdown-title": "The Big Day is Coming",
+    "cd-days-lbl":     "Days",
+    "cd-hrs-lbl":      "Hours",
+    "cd-mins-lbl":     "Minutes",
+    "cd-secs-lbl":     "Seconds",
+    "countdown-done":  "🎉 Today is the big day!",
+    "tag-map":         "Location",
+    "map-title":       "Find Us",
+    "tag-rsvp":        "Let us know",
+    "rsvp-title":      "RSVP",
+    "footer-text":     "Ihabeddine &amp; Ines &nbsp;·&nbsp; With all our <span class='gold'>love</span> ❤️ &nbsp;·&nbsp; August 2026"
+  },
+  ar: {
+    "hero-eyebrow":    "ندعوكم بكل محبة لحضور",
+    "hero-names":      "إيهاب الدين<span class='amp'>و</span>إيناس",
+    "hero-date":       "1 — 2 أوت 2026 &nbsp;·&nbsp; بوفيشة، سوسة",
+    "scroll-label":    "مرر للأسفل",
+    "wa-label":        "تأكيد",
+    "tag-invite":      "بكل فرح",
+    "invite-names":    "إيهاب الدين خمومة<br>و إيناس المنصر",
+    "invite-body":     "يشرفنا دعوتكم لحضور حفل زفافنا",
+    "tag-events":      "البرنامج",
+    "events-title":    "مناسباتنا",
+    "ev1-name":        "ليلة الحنة والعشاء",
+    "ev1-date":        "السبت 1 أوت 2026",
+    "ev1-time":        "الساعة 21:00",
+    "ev2-name":        "حفل الزفاف",
+    "ev2-date":        "الأحد 2 أوت 2026",
+    "ev2-time":        "الساعة 21:00",
+    "place-text":      "عين الرحمة – بوفيشة – سوسة",
+    "verse-text":      "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
+    "verse-ref":       "سورة الروم · الآية 21",
+    "invite-message":  "حضوركم يشرفنا ويزيد فرحتنا فرحًا ❤️",
+    "tag-countdown":   "العد التنازلي",
+    "countdown-title": "يومنا الكبير يقترب",
+    "cd-days-lbl":     "أيام",
+    "cd-hrs-lbl":      "ساعات",
+    "cd-mins-lbl":     "دقائق",
+    "cd-secs-lbl":     "ثواني",
+    "countdown-done":  "🎉 اليوم هو اليوم الكبير!",
+    "tag-map":         "الموقع",
+    "map-title":       "كيف تجدنا",
+    "tag-rsvp":        "أخبرنا",
+    "rsvp-title":      "تأكيد الحضور",
+    "footer-text":     "إيهاب الدين و إيناس &nbsp;·&nbsp; بكل <span class='gold'>محبة</span> ❤️ &nbsp;·&nbsp; أوت 2026"
+  }
 };
 
-function changeLang(lang){
-for (let k in translations[lang]) {
-  const el = document.getElementById(k);
-  if (el) {
-    el.innerText = translations[lang][k];
+let currentLang = 'fr';
+
+function changeLang(lang) {
+  currentLang = lang;
+  const t = T[lang];
+  for (const [id, html] of Object.entries(t)) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+  document.documentElement.lang = lang;
+  document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.lang-btn[onclick="changeLang('${lang}')"]`);
+  if (btn) btn.classList.add('active');
+
+  // sync countdown-done visibility
+  updateCountdown();
+}
+
+// ===== BOKEH =====
+const bokehEl = document.getElementById('bokeh');
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('span');
+  const size = Math.random() * 180 + 60;
+  s.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random() * 100}%;
+    animation-duration:${Math.random() * 16 + 10}s;
+    animation-delay:${Math.random() * 12}s;
+  `;
+  bokehEl.appendChild(s);
+}
+
+// ===== FALLING PETALS =====
+const heroEl = document.getElementById('hero-section');
+for (let i = 0; i < 22; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.cssText = `
+    left:${Math.random() * 100}%;
+    animation-duration:${Math.random() * 9 + 5}s;
+    animation-delay:${Math.random() * 10}s;
+    transform:rotate(${Math.random() * 360}deg);
+    opacity:${(Math.random() * 0.4 + 0.2).toFixed(2)};
+  `;
+  heroEl.appendChild(p);
+}
+
+// ===== COUNTDOWN =====
+const WEDDING = new Date("August 2, 2026 21:00:00").getTime();
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function tick(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const newVal = pad(val);
+  if (el.textContent !== newVal) {
+    el.classList.remove('tick');
+    void el.offsetWidth; // reflow
+    el.classList.add('tick');
+    el.textContent = newVal;
+    setTimeout(() => el.classList.remove('tick'), 320);
   }
 }
-document.documentElement.lang=lang;
+
+function updateCountdown() {
+  const diff = WEDDING - Date.now();
+  const grid = document.getElementById('countdown-grid');
+  const done = document.getElementById('countdown-done');
+
+  if (diff <= 0) {
+    if (grid) grid.style.display = 'none';
+    if (done) {
+      done.style.display = 'block';
+      done.innerHTML = T[currentLang]['countdown-done'] || '🎉 Le grand jour !';
+    }
+    return;
+  }
+
+  if (grid) grid.style.display = 'flex';
+  if (done) done.style.display = 'none';
+
+  tick('cd-days', Math.floor(diff / 86400000));
+  tick('cd-hrs',  Math.floor((diff % 86400000) / 3600000));
+  tick('cd-mins', Math.floor((diff % 3600000) / 60000));
+  tick('cd-secs', Math.floor((diff % 60000) / 1000));
 }
 
-// ================= COUNTDOWN ==================
-const weddingDate = new Date("August 2, 2026 21:00:00").getTime();
+setInterval(updateCountdown, 1000);
+updateCountdown();
 
-setInterval(()=>{
-const now=new Date().getTime();
-const d=weddingDate-now;
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
 
-if(d<0){
-document.getElementById("countdown").innerText="🎉 Aujourd'hui c'est le grand jour !";
-return;
-}
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-const days=Math.floor(d/(1000*60*60*24));
-const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));
-const mins=Math.floor((d%(1000*60*60))/(1000*60));
-const secs=Math.floor((d%(1000*60))/1000);
-
-document.getElementById("countdown").innerText=
-`⏳ ${days} jours ${hours}h ${mins}m ${secs}s`;
-},1000);
-
-// Default language
-changeLang("fr");
+// ===== INIT =====
+changeLang('fr');
 </script>
-
 </body>
 </html>
